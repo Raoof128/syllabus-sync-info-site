@@ -4,7 +4,7 @@ import { approvedEcosystem, type FeatureStatus } from "@/content/project-facts";
 
 const statusLabels: Record<FeatureStatus, string> = {
   available: "Available",
-  "early-access": "Early access",
+  "early-access": "Preview",
   prototype: "Prototype",
   "in-development": "In development",
   planned: "Planned",

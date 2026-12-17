@@ -106,7 +106,7 @@ export const pages = {
       {
         heading: "AI-assisted study through Sylla",
         body: [
-          "Sylla has its own interface within the Syllabus Sync ecosystem. Chat is in early access, while summaries, explanations, flashcards, quizzes and study planning currently use prototype mock responses.",
+          "Sylla has its own interface within the Syllabus Sync ecosystem. Live AI is switched off, so chat gives labelled preview replies. Summaries, explanations, flashcards, quizzes and study planning use prototype mock responses.",
         ],
       },
       {

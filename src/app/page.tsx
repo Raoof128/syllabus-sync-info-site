@@ -14,11 +14,12 @@ import { applicationsJsonLd, organisationJsonLd, websiteJsonLd } from "@/lib/met
 
 const faqs = [
   ["What is Syllabus Sync?", "Syllabus Sync is an independent student platform for academic planning. Its ecosystem includes the Sylla study experience and connects with the Campus Navigation mobile companion."],
-  ["What is Sylla?", "Sylla is the AI-assisted study layer in the Syllabus Sync ecosystem. It has its own interface. Chat is in early access; summaries, explanations, flashcards, quizzes and study planning currently use prototype mock responses."],
+  ["What is Sylla?", "Sylla is the AI-assisted study layer in the Syllabus Sync ecosystem. It has its own interface. Live AI is switched off, so chat gives labelled preview replies; summaries, explanations, flashcards, quizzes and study planning use prototype mock responses."],
   ["What is Campus Navigation?", "Campus Navigation is a dedicated iOS and Android app for finding locations and navigating campus. The mobile app accepts destination deep links; the handoff from Syllabus Sync still needs integration. Public download links are not yet confirmed."],
   ["Does it replace my university portal?", "No. It is designed as an organisational layer and does not replace official enrolment, learning, policy, assessment or emergency systems."],
   ["Which universities are supported?", "The current implementation is for Macquarie University. Expansion to other Sydney universities, and later across Australia, is a future direction, not a confirmed rollout."],
-  ["Is Syllabus Sync free?", "Current availability and any pricing are shown in the main application before you create an account."],
+  ["Can I sign up?", "Not at the moment. New registrations are closed. A University review is in progress; it is not an approval or endorsement."],
+  ["Is Syllabus Sync free?", "No pricing has been published. New registrations are closed."],
   ["Is the platform accessible?", "The information site targets WCAG 2.2 Level AA and includes keyboard, focus, reduced-motion, contrast and semantic support. It does not yet claim formal conformance."],
   ["Can universities work with Syllabus Sync?", "Yes, institutions can explore a pilot or collaboration conversation without any implication of an existing partnership or endorsement."],
   ["What is Astronomy Open Night?", "Astronomy Open Night 2026 is a separate event project developed by Leo Alavi and Mohammad Raouf Abedini for Astronomy Night – FSE Outreach Team. It is not a Syllabus Sync product. The published app provides the event programme, campus map, venue previews and an Astronomy Passport."],

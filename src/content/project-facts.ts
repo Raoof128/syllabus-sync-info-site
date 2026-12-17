@@ -148,7 +148,7 @@ export const projectFacts = {
       tagline: "The main workspace and entry point into the ecosystem.",
       description:
         "The core web platform for academic planning, deadlines, the calendar, campus context and the rest of the student day, and the entry point into Sylla.",
-      statusLabel: "Web platform available in early access",
+      statusLabel: "Preview. New registrations are closed",
       status: "early-access",
       link: { label: "Open Syllabus Sync", href: "https://www.syllabus-sync.app", external: true },
       screenshot: { src: "/products/platform-dashboard.png", alt: "Syllabus Sync dashboard showing a semester overview", width: 1569, height: 1600 },
@@ -168,13 +168,13 @@ export const projectFacts = {
       name: "Sylla",
       tagline: "The AI-assisted study layer of the Syllabus Sync platform.",
       description:
-        "Sylla has its own study interface within the Syllabus Sync ecosystem. Chat is in early access; the other study tools currently use a mock provider and are prototypes.",
-      statusLabel: "AI chat available in early access",
+        "Sylla has its own study interface within the Syllabus Sync ecosystem. Live AI is switched off, so chat gives labelled preview replies. The other study tools use a mock provider and are prototypes.",
+      statusLabel: "Preview. Live AI is switched off",
       status: "early-access",
       link: { label: "Open Sylla", href: "https://sylla.syllabus-sync.app", external: true },
       screenshot: { src: "/products/sylla-study-home.png", alt: "Sylla study home with Ask Sylla and study-tool cards", width: 2406, height: 1604 },
       features: [
-        { name: "AI chat", description: "Ask questions and get help understanding study material.", status: "early-access", source: "Repo audit, 2026-07-22", approved: true },
+        { name: "AI chat", description: "The chat interface is in preview. Replies are labelled samples while live AI is switched off.", status: "early-access", source: "Repo audit, 2026-07-22", approved: true },
         { name: "Summaries", description: "Condense study material into shorter overviews.", status: "prototype", source: "Repo audit, 2026-07-22", approved: true },
         { name: "Concept explanations", description: "Explain a difficult concept in simpler terms.", status: "prototype", source: "Repo audit, 2026-07-22", approved: true },
         { name: "Flashcards", description: "Generate flashcards from study material.", status: "prototype", source: "Repo audit, 2026-07-22", approved: true },

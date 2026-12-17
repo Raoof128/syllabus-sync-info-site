@@ -147,8 +147,8 @@ test("unknown routes show useful navigation", async ({ page }) => {
 test("product showcase exposes four entries with accurate relationships and screenshots", async ({ page }) => {
   await page.goto("/#ecosystem");
   await expect(page.locator("#platform")).toContainText("Syllabus Sync Platform");
-  await expect(page.locator("#platform")).toContainText("Web platform available in early access");
-  await expect(page.locator("#sylla")).toContainText("AI chat available in early access");
+  await expect(page.locator("#platform")).toContainText("Preview. New registrations are closed");
+  await expect(page.locator("#sylla")).toContainText("Preview. Live AI is switched off");
   await expect(page.locator("#sylla")).toContainText("Flashcards");
   await expect(page.locator("#campus-navigation")).toContainText("Mobile release links coming soon");
   await expect(page.locator("#campus-navigation")).not.toContainText("Open web app");

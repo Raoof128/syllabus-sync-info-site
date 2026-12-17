@@ -7,6 +7,10 @@ records what changed after that report.
 
 ## 18 December 2026
 
+- **Availability wording.** The site now says registrations are closed, live AI
+  is off and a University review is in progress, in place of "early access".
+- **Dependency advisories.** A lockfile update clears the three high-severity
+  findings (all in build and local-development tools). Moderate ones remain.
 - **Structured data identifies the product and its founders.** Added stable
   identifiers, both founders with their public profiles, and entries for
   Syllabus Sync, Sylla and Campus Navigation. No visible content changed.
