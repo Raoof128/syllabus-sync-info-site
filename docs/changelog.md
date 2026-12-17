@@ -7,6 +7,8 @@ records what changed after that report.
 
 ## 18 December 2026
 
+- **Draft terms.** The website terms draft is `noindex` and left out of the
+  sitemap until it has had legal review.
 - **Availability wording.** The site now says registrations are closed, live AI
   is off and a University review is in progress, in place of "early access".
 - **Dependency advisories.** A lockfile update clears the three high-severity
