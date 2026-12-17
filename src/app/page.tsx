@@ -10,7 +10,7 @@ import { ProductDemo } from "@/components/product-demo";
 import { RoadmapSection } from "@/components/roadmap-section";
 import { TeamSection } from "@/components/team-section";
 import { projectFacts } from "@/content/project-facts";
-import { organisationJsonLd, websiteJsonLd } from "@/lib/metadata";
+import { applicationsJsonLd, organisationJsonLd, websiteJsonLd } from "@/lib/metadata";
 
 const faqs = [
   ["What is Syllabus Sync?", "Syllabus Sync is an independent student platform for academic planning. Its ecosystem includes the Sylla study experience and connects with the Campus Navigation mobile companion."],
@@ -29,6 +29,7 @@ export default function Home() {
     <main id="main-content">
       <script dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c") }} type="application/ld+json" />
       <script dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationJsonLd).replace(/</g, "\\u003c") }} type="application/ld+json" />
+      <script dangerouslySetInnerHTML={{ __html: JSON.stringify(applicationsJsonLd).replace(/</g, "\\u003c") }} type="application/ld+json" />
       <section className="hero" id="hero">
         <div className="container hero-grid">
           <div className="hero-copy">

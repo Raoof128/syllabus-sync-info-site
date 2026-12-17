@@ -5,6 +5,12 @@ request so the diff is one command away (`gh pr view <n>`). Point-in-time
 verification evidence stays in `docs/final-implementation-report.md`; this file
 records what changed after that report.
 
+## 18 December 2026
+
+- **Structured data identifies the product and its founders.** Added stable
+  identifiers, both founders with their public profiles, and entries for
+  Syllabus Sync, Sylla and Campus Navigation. No visible content changed.
+
 ## 17 November 2026
 
 - **Dependency security update; CI green again.** The production audit step had

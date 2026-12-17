@@ -40,11 +40,38 @@ const absolute = (pathname: string) =>
  * used because it is the logomark on an opaque brand backdrop, which renders
  * predictably in knowledge panels that do not handle transparency.
  */
+/*
+ * Stable identifiers. The same values are used on www.leoalavi.dev, so search
+ * engines can tell that both sites describe the same people and products.
+ */
+const organisationId = `${projectFacts.mainApplicationUrl}/#organization`;
+const platformId = `${projectFacts.mainApplicationUrl}/#app`;
+const syllaId = "https://sylla.syllabus-sync.app/#app";
+const campusNavigationId = `${projectFacts.informationSiteUrl}/#campus-navigation`;
+
+const founders = [
+  { id: "https://www.leoalavi.dev/#person", url: "https://www.leoalavi.dev", member: "Leo Alavi" },
+  { id: `${projectFacts.informationSiteUrl}/#raouf-abedini`, member: "Mohammad Raouf Abedini", alternateName: "Raouf Abedini" },
+].map(({ id, url, member, alternateName }) => {
+  const person = projectFacts.team.find((entry) => entry.name === member)!;
+  return {
+    "@type": "Person",
+    "@id": id,
+    name: person.name,
+    ...(alternateName ? { alternateName } : {}),
+    ...(url ? { url } : {}),
+    sameAs: [person.gitHub, person.linkedIn],
+  };
+});
+
+const founderRefs = founders.map((founder) => ({ "@id": founder["@id"] }));
+
 export const organisationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": organisationId,
   name: projectFacts.productName,
-  url: projectFacts.informationSiteUrl,
+  url: projectFacts.mainApplicationUrl,
   logo: {
     "@type": "ImageObject",
     url: absolute(brandIcons.icon512.src),
@@ -52,14 +79,59 @@ export const organisationJsonLd = {
     height: brandIcons.icon512.size,
   },
   description: projectFacts.shortDescription,
+  sameAs: [
+    projectFacts.informationSiteUrl,
+    "https://www.linkedin.com/company/syllabuss-sync/",
+    "https://github.com/leoalavi/syllabus-sync",
+  ],
+  founder: founders,
 };
 
 export const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${projectFacts.informationSiteUrl}/#website`,
   name: projectFacts.productName,
   url: projectFacts.informationSiteUrl,
   description: projectFacts.shortDescription,
   inLanguage: "en-AU",
-  publisher: { "@type": "Organization", name: projectFacts.productName, url: projectFacts.informationSiteUrl },
+  publisher: { "@id": organisationId },
+  about: { "@id": platformId },
+};
+
+const application = (entry: Record<string, unknown>): Record<string, unknown> => ({
+  "@type": "SoftwareApplication",
+  applicationCategory: "EducationalApplication",
+  creator: founderRefs,
+  publisher: { "@id": organisationId },
+  ...entry,
+});
+
+export const applicationsJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    application({
+      "@id": platformId,
+      name: projectFacts.productName,
+      url: projectFacts.mainApplicationUrl,
+      operatingSystem: "Web",
+      description: "Independent student platform for academic planning and university-life management.",
+    }),
+    application({
+      "@id": syllaId,
+      name: "Sylla",
+      url: "https://sylla.syllabus-sync.app",
+      operatingSystem: "Web",
+      description: "The AI-assisted study layer of the Syllabus Sync ecosystem.",
+      isPartOf: { "@id": platformId },
+    }),
+    application({
+      "@id": campusNavigationId,
+      name: "Campus Navigation",
+      operatingSystem: "iOS, Android",
+      description: "Mobile campus wayfinding companion for the Syllabus Sync ecosystem.",
+      sameAs: "https://github.com/leoalavi/campus-navigation",
+      isPartOf: { "@id": platformId },
+    }),
+  ],
 };
