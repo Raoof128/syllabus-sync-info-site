@@ -10,9 +10,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!pageSlugs.includes(slug as PageSlug)) return {};
-  const metadata = pageMetadata(slug as PageSlug);
-  // The website terms are an unreviewed draft, so they are kept out of search.
-  return slug === "terms" ? { ...metadata, robots: { index: false, follow: true } } : metadata;
+  return pageMetadata(slug as PageSlug);
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

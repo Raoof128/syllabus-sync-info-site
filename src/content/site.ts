@@ -339,12 +339,21 @@ export const pages = {
 export type PageSlug = keyof typeof pages;
 export const pageSlugs = Object.keys(pages) as PageSlug[];
 
+/**
+ * Pages that visitors can open but search engines should not list: the website
+ * terms are an unreviewed draft, and the status page has no connected status
+ * provider yet, so Google treats it as a soft 404.
+ */
+export const unlistedSlugs: readonly PageSlug[] = ["terms", "status"];
+
+
 export function pageMetadata(slug: PageSlug): Metadata {
   const page = pages[slug];
   return {
     title: page.title,
     description: page.description,
     alternates: { canonical: `/${slug}` },
+    ...(unlistedSlugs.includes(slug) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: `${page.title} | Syllabus Sync`,
       description: page.description,
