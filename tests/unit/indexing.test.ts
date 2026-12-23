@@ -21,3 +21,12 @@ describe("search indexing of info-site pages", () => {
     }
   });
 });
+
+describe("link previews of info-site pages", () => {
+  it.each(pageSlugs)("/%s has its own title and the preview image", (slug) => {
+    const { openGraph, twitter } = pageMetadata(slug);
+    expect(openGraph?.images).toEqual([expect.objectContaining({ url: "/opengraph-image" })]);
+    expect(twitter?.images).toEqual(["/opengraph-image"]);
+    expect(twitter?.title).toBe(openGraph?.title);
+  });
+});

@@ -3,6 +3,20 @@ import type { Metadata } from "next";
 import { projectFacts } from "@/content/project-facts";
 import { brandIcons } from "@/lib/brand";
 
+const socialImage = { url: "/opengraph-image", width: 1200, height: 630 };
+
+/**
+ * Link-preview metadata for one page. Next.js replaces the root `openGraph`
+ * and inherits the root `twitter` whole, so a page that sets only a title loses
+ * the preview image and keeps the homepage's Twitter title.
+ */
+export function socialMetadata({ title, description, path }: { title: string; description: string; path: string }) {
+  return {
+    openGraph: { title, description, url: path, type: "website", siteName: projectFacts.productName, images: [socialImage] },
+    twitter: { card: "summary_large_image", title, description, images: [socialImage.url] },
+  } satisfies Metadata;
+}
+
 export const rootMetadata: Metadata = {
   metadataBase: new URL(projectFacts.informationSiteUrl),
   title: {
@@ -20,14 +34,14 @@ export const rootMetadata: Metadata = {
     title: "Syllabus Sync | Your Semester, Finally Organised",
     description:
       "Academic planning in Syllabus Sync, AI-assisted study through Sylla and campus wayfinding with Campus Navigation.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "Syllabus Sync | Your Semester, Finally Organised",
     description:
       "Academic planning in Syllabus Sync, AI-assisted study through Sylla and campus wayfinding with Campus Navigation.",
-    images: ["/opengraph-image"],
+    images: [socialImage.url],
   },
   robots: { index: true, follow: true },
 };

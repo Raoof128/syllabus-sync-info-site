@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   description: aonLegalIndex.description,
   alternates: { canonical: "/astronomy-open-night" },
   openGraph: { title: aonIndexTitle, description: aonLegalIndex.description, url: "/astronomy-open-night", type: "website" },
+  // Set here so the page does not inherit the Syllabus Sync preview card.
+  twitter: { card: "summary", title: aonIndexTitle, description: aonLegalIndex.description, images: [] },
 };
 
 export default function AonIndexPage() {

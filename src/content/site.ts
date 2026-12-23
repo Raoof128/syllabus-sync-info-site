@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { socialMetadata } from "@/lib/metadata";
+
 import { projectFacts } from "./project-facts";
 
 export const primaryNavigation = [
@@ -354,11 +356,10 @@ export function pageMetadata(slug: PageSlug): Metadata {
     description: page.description,
     alternates: { canonical: `/${slug}` },
     ...(unlistedSlugs.includes(slug) ? { robots: { index: false, follow: true } } : {}),
-    openGraph: {
+    ...socialMetadata({
       title: `${page.title} | Syllabus Sync`,
       description: page.description,
-      url: `/${slug}`,
-      type: "website",
-    },
+      path: `/${slug}`,
+    }),
   };
 }

@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ page: str
     description: definition.description,
     alternates: { canonical: path },
     openGraph: { title, description: definition.description, url: path, type: "website" },
+    twitter: { card: "summary", title, description: definition.description, images: [] },
   };
 }
 

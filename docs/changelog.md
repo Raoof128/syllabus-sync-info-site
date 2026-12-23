@@ -5,6 +5,12 @@ request so the diff is one command away (`gh pr view <n>`). Point-in-time
 verification evidence stays in `docs/final-implementation-report.md`; this file
 records what changed after that report.
 
+## 23 December 2026
+
+- **Link previews.** Every page now has its own preview title and the preview
+  image; subpages had lost the image and kept the homepage's Twitter title.
+  Astronomy Open Night pages no longer show the Syllabus Sync card.
+
 ## 18 December 2026
 
 - **Draft terms.** The website terms draft is `noindex` and left out of the
