@@ -10,6 +10,8 @@ records what changed after that report.
 - **Link previews.** Every page now has its own preview title and the preview
   image; subpages had lost the image and kept the homepage's Twitter title.
   Astronomy Open Night pages no longer show the Syllabus Sync card.
+- **Page cache.** Prerendered pages are served from a static cache instead of
+  being re-rendered on every visit, which could return 503s under load.
 
 ## 18 December 2026
 

@@ -28,8 +28,8 @@ npm run cf:typegen    # regenerate cloudflare-env.d.ts if bindings are added
 ```
 
 Configuration lives in `wrangler.jsonc` and `open-next.config.ts`
-(defaults; add caching handlers there only if ISR or `"use cache"` is
-introduced). Build output (`.open-next/`, `.wrangler/`, `cloudflare-env.d.ts`)
+(prerendered pages are served from the static assets cache, which `cf:deploy`
+uploads). Build output (`.open-next/`, `.wrangler/`, `cloudflare-env.d.ts`)
 is git-ignored.
 
 `wrangler.jsonc` declares:
